@@ -74,7 +74,7 @@ async def _list_available_models(base_url: str) -> set[str] | None:
         headers["Authorization"] = f"Bearer {LITELLM_API_KEY}"
     try:
         async with httpx.AsyncClient(timeout=2.0) as client:
-            resp = await client.get(f"{base_url}/v1/models", headers=headers)
+            resp = await client.get(f"{base_url.rstrip('/')}/v1/models", headers=headers)
     except httpx.HTTPError as exc:
         logger.warning("llm.health_probe_failed reason=%s", type(exc).__name__)
         return None
