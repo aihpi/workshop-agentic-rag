@@ -35,7 +35,7 @@ spec:
                       - vx03
       containers:
         - name: app
-          image: ghcr.io/aihpi/workshop-agentic-rag:sha-c3bd340
+          image: ghcr.io/aihpi/workshop-agentic-rag:sha-82b9555
           ports:
             - containerPort: 8000
           env:
