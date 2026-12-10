@@ -47,3 +47,15 @@ jobs:
           import docling_service
           print('imports ok')
           "
+
+      # Every chat turn passes tools, which makes litellm load its MCP code.
+      # A litellm/mcp version mismatch only shows up there (2026-12 outage).
+      - name: LiteLLM tool-call smoke-check
+        run: |
+          docker run --rm --entrypoint python workshop-agentic-rag:ci -c "
+          import asyncio, litellm
+          tools = [{'type': 'function', 'function': {'name': 'f', 'parameters': {'type': 'object', 'properties': {}}}}]
+          resp = asyncio.run(litellm.acompletion(model='openai/x', messages=[{'role': 'user', 'content': 'hi'}], tools=tools, tool_choice='required', mock_response='ok'))
+          assert resp.choices[0].message.content == 'ok', resp
+          print('litellm tool call ok')
+          "
