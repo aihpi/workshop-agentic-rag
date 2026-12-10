@@ -18,6 +18,9 @@ dependencies = [
     "tiktoken>=0.7.0",
     "pypdf>=5.0.0",
     "kubernetes>=29.0.0",
+    # Not used directly: chainlit -> literalai -> traceloop-sdk imports
+    # LogExporter, which opentelemetry-sdk 1.46 removed.
+    "opentelemetry-sdk<1.46",
 ]
 
 [tool.setuptools]
